@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>畸变者互助站 // 2002年废弃地下镜像（仅限已经开始变形的人）</title>
+  <style>
+    /* ==========================================================================
+       1. 2002年废弃地下暗网粗野美学 — 严禁圆角、严禁现代卡片、严禁渐变
+       ========================================================================== */
+    :root {
+      --bg: #040404;
+      --fg: #dedbd0;
+      --red: #8a0707;
+      --red-bright: #d41111;
+      --mold: #556352;
+      --dim: #737068;
+      --font-serif: "SimSun", "Songti SC", "NSimSun", "FangSong", serif;
+      --font-mono: "Courier New", "Liberation Mono", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0 !important;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* 模拟老旧日光灯电压不稳的极轻微明暗闪烁 */
+    @keyframes flicker {
+      0%, 94%, 100% { opacity: 1; }
+      95% { opacity: 0.91; }
+      96% { opacity: 0.99; }
+      97% { opacity: 0.87; }
+      98% { opacity: 1; }
+    }
+
+    body {
+      animation: flicker 9s infinite;
+      padding-bottom: 42px;
+    }
+
+    /* 全局可关闭 CRT 扫描线与模拟噪点层 */
+    #crt-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.22) 0px,
+          rgba(0, 0, 0, 0.22) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.85);
+    }
+
+    body.no-crt #crt-overlay {
+      display: none;
+    }
+
+    /* 页面边缘竖排渗人碎碎念 */
+    .edge-whisper-left, .edge-whisper-right {
+      position: fixed;
+      top: 12px;
+      bottom: 46px;
+      writing-mode: vertical-rl;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      color: rgba(138, 7, 7, 0.58);
+      pointer-events: none;
+      z-index: 100;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .edge-whisper-left { left: 4px; }
+    .edge-whisper-right { right: 4px; color: rgba(85, 99, 82, 0.52); }
+
+    /* 极端反常排版工具类 */
+    .stretch-title {
+      display: inline-block;
+      transform: scaleY(1.85);
+      transform-origin: left top;
+      letter-spacing: 0.14em;
+      font-weight: normal;
+      line-height: 1.1;
+    }
+
+    .red-banner {
+      background: var(--red);
+      color: var(--fg);
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--red-bright);
+    }
+
+    .raw-box {
+      border: 1px solid var(--fg);
+      background: #080808;
+      padding: 12px;
+    }
+
+    .raw-box-red {
+      border: 1px solid var(--red-bright);
+      background: #0a0303;
+      padding: 12px;
+    }
+
+    .skew-a { transform: rotate(-0.45deg); }
+    .skew-b { transform: rotate(0.4deg); }
+
+    /* 原始 HTML 按钮与下划线超链接 */
+    button, .raw-btn {
+      background: #0d0d0d;
+      color: var(--fg);
+      border: 1px solid var(--fg);
+      padding: 5px 12px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    button:hover, .raw-btn:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
+
+    button.danger {
+      border-color: var(--red-bright);
+      color: var(--red-bright);
+    }
+
+    button.danger:hover {
+      background: var(--red-bright);
+      color: #000;
+    }
+
+    .raw-link {
+      color: var(--fg);
+      text-decoration: underline;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .raw-link:hover {
+      background: var(--red-bright);
+      color: #000;
+    }
+
+    @keyframes blink-raw {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.18; }
+    }
+    .blink-txt { animation: blink-raw 1.3s infinite; }
+
+    /* ==========================================================================
+       2. 空间视图容器与底部常驻原始控制台
+       ========================================================================== */
+    .view {
+      display: none;
+      min-height: calc(100vh - 42px);
+      padding: 18px 28px 34px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .view-full {
+      max-width: none;
+      padding: 12px 24px 30px;
+    }
+
+    /* 底部常驻原始黑白控制台 */
+    #bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36px;
+      background: #000;
+      border-top: 1px solid var(--fg);
+      z-index: 9500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg);
+      gap: 8px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    #bottom-bar button {
+      padding: 2px 7px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      border-color: #777;
+    }
+
+    /* 潜意识闪帧层 & 边缘苍白手掌污染层 */
+    #subliminal-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 9800;
+      pointer-events: none;
+      display: none;
+      background: #000;
+    }
+
+    #subliminal-flash canvas {
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+    }
+
+    #edge-hand-canvas {
+      position: fixed;
+      right: -180px;
+      bottom: 44px;
+      width: 180px;
+      height: 160px;
+      z-index: 9200;
+      pointer-events: none;
+      transition: right 3.5s ease-in-out;
+      image-rendering: pixelated;
+    }
+
+    #edge-hand-canvas.creep {
+      right: 0px;
+    }
+
+    /* 闪光灯白光曝光层 */
+    #camera-flash {
+      position: fixed;
+      inset: 0;
+      background: #f5f2e8;
+      z-index: 9900;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.45s ease-out;
+    }
+
+    /* ==========================================================================
+       3. 首页：2002年废弃站主页布局
+       ========================================================================== */
+    .home-hero {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      margin-top: 14px;
+      align-items: start;
+    }
+
+    .door-frame {
+      border: 2px solid var(--fg);
+      background: #000;
+      position: relative;
+    }
+
+    #home-door-canvas {
+      width: 100%;
+      height: 270px;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .portal-item {
+      border: 1px solid #666;
+      background: #070707;
+      padding: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.1s;
+    }
+
+    .portal-item:hover {
+      border-color: var(--red-bright);
+      background: #120404;
+    }
+
+    .portal-item canvas {
+      width: 100%;
+      height: 96px;
+      display: block;
+      background: #000;
+      margin-bottom: 8px;
+      image-rendering: pixelated;
+      border: 1px solid #333;
+    }
+
+    .portal-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--fg);
+      text-decoration: underline;
+      margin-bottom: 4px;
+    }
+
+    .portal-desc {
+      font-size: 12px;
+      color: #a39f95;
+    }
+
+    /* ==========================================================================
+       4. 模块 01：身体零件互换区
+       ========================================================================== */
+    .market-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .market-table th, .market-table td {
+      border: 1px solid #444;
+      padding: 7px 8px;
+      text-align: left;
+    }
+
+    .market-table th {
+      background: #141414;
+      color: var(--mold);
+      font-family: var(--font-mono);
+    }
+
+    .market-table tr.post-row {
+      cursor: pointer;
+    }
+
+    .market-table tr.post-row:hover {
+      background: #1a0606;
+    }
+
+    .tag-urgent { color: var(--red-bright); font-weight: bold; }
+    .tag-sell { color: #b5a642; }
+    .tag-buy { color: #7fa87a; }
+
+    #market-detail {
+      display: none;
+      margin-top: 16px;
+      border: 2px solid var(--red-bright);
+      background: #090404;
+      padding: 14px;
+    }
+
+    .chat-box {
+      border: 1px solid #555;
+      background: #030303;
+      height: 170px;
+      overflow-y: auto;
+      padding: 8px;
+      font-size: 12px;
+      margin: 10px 0;
+    }
+
+    /* ==========================================================================
+       5. 模块 02：302室猫眼
+       ========================================================================== */
+    .peephole-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .peephole-ring {
+      width: min(360px, 86vw);
+      height: min(360px, 86vw);
+      border: 6px solid #222;
+      box-shadow: 0 0 0 2px #555, inset 0 0 40px #000;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+
+    #peephole-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    /* ==========================================================================
+       6. 模块 03：畸变标本暗室
+       ========================================================================== */
+    #specimen-canvas {
+      width: 100%;
+      max-width: 780px;
+      height: 440px;
+      display: block;
+      margin: 10px auto;
+      border: 1px solid #444;
+      background: #000;
+      cursor: crosshair;
+      image-rendering: pixelated;
+    }
+
+    /* ==========================================================================
+       7. 模块 04：墙里面有人在敲墙
+       ========================================================================== */
+    #wall-canvas {
+      width: 100%;
+      height: 68vh;
+      min-height: 380px;
+      display: block;
+      border: 1px solid #444;
+      cursor: pointer;
+      image-rendering: pixelated;
+    }
+
+    /* ==========================================================================
+       8. 模块 05：幸福一家人老照片（暗房显影台）
+       ========================================================================== */
+    .darkroom-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    #photo-canvas {
+      width: 100%;
+      height: 390px;
+      background: #000;
+      border: 2px solid var(--fg);
+      display: block;
+      image-rendering: pixelated;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--red-bright);
+    }
+
+    /* ==========================================================================
+       9. 模块 06：1999年异常录音带
+       ========================================================================== */
+    #tape-osc-canvas {
+      width: 100%;
+      height: 150px;
+      background: #020802;
+      border: 1px solid var(--mold);
+      display: block;
+    }
+
+    /* ==========================================================================
+       10. 模块 07：畸变自检表 & 08 留言墙 & 09 浴室雾镜
+       ========================================================================== */
+    .gb-item {
+      border-bottom: 1px dashed #444;
+      padding: 9px 4px;
+    }
+
+    #mirror-canvas {
+      width: min(560px, 94vw);
+      height: 420px;
+      display: block;
+      margin: 12px auto;
+      border: 3px solid #555;
+      background: #111;
+      cursor: crosshair;
+      image-rendering: pixelated;
+    }
+
+    @media (max-width: 780px) {
+      .home-hero, .darkroom-layout { grid-template-columns: 1fr; }
+      .edge-whisper-left, .edge-whisper-right { display: none; }
+      .view { padding: 12px 12px 30px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- CRT 扫描线层 / 闪光灯白光 / 潜意识闪帧 / 边缘苍白手掌 -->
+  <div id="crt-overlay"></div>
+  <div id="camera-flash"></div>
+  <div id="subliminal-flash"><canvas id="subliminal-canvas" width="240" height="180"></canvas></div>
+  <canvas id="edge-hand-canvas" width="90" height="80"></canvas>
+
+  <!-- 页面两侧渗人竖排碎碎念 -->
+  <div class="edge-whisper-left" id="whisper-l">
+    不要关灯不要照镜子不要数自己有几根手指门锁刚才响了一声你听见了吗它在门外面站了很久
+  </div>
+  <div class="edge-whisper-right" id="whisper-r">
+    2002年11月4日凌晨三点停止维护请勿转发本地址如果你开始觉得后背发痒请立刻停止阅读
+  </div>
+
+  <!-- ========================================================================
+       入口主页：2002年废弃站首页
+       ======================================================================== -->
+  <section class="view active" id="view-home">
+    <div class="red-banner">
+      [警告] 本站点已于 2002-11-04 停止维护 // 仅限已经开始变形的人浏览 // 正常人请立刻关闭浏览器
+    </div>
+
+    <div class="home-hero">
+      <div class="door-frame skew-a">
+        <canvas id="home-door-canvas" width="240" height="180"></canvas>
+        <div style="padding:6px 8px; font-family:var(--font-mono); font-size:11px; border-top:1px solid #444; color:#999;">
+          CAM_CORRIDOR_2001.JPG // 鼠标不动时，门会自己开
+        </div>
+      </div>
+
+      <div>
+        <h1 class="stretch-title" style="font-size:28px; color:var(--fg); margin-bottom:26px;">
+          如果你是搜进来的，现在就关掉
+        </h1>
+        <p style="color:var(--red-bright); font-size:15px; margin-bottom:10px; font-weight:bold;">
+          畸变者互助站 // 2002年废弃地下镜像（仅限已经开始变形的人）
+        </p>
+        <div class="raw-box-red skew-b" style="font-family:var(--font-mono); font-size:12px; line-height:1.9;">
+          <div>你是第 <strong style="color:var(--red-bright);">000404</strong> 位访客（上一位访客已失联 8,741 天）</div>
+          <div>你的屏幕尺寸：<span id="visitor-res">--</span> // 当前本机时间：<span id="visitor-time">--</span></div>
+          <div style="color:#a89f91; margin-top:4px;">
+            站长最后留言：“如果你最近照镜子觉得里面的人慢半拍，或者半夜听见墙里面有人敲墙，别去医院，医院的人也是假的。下面这几个栏目是我失踪前整理好的，自己看。”
+          </div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button onclick="SoundEngine.toggle()" id="home-audio-btn">[ 打开环境电流声 ]</button>
+          <button onclick="document.body.classList.toggle('no-crt')">[ 开关屏幕扫描线 ]</button>
+          <button class="danger blink-txt" onclick="App.go('mirror')">[ 别点：去镜子前面 ]</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 个错落反常但文字极其直白的核心入口 -->
+    <div class="portal-grid" id="home-portals"></div>
+  </section>
+
+  <!-- ========================================================================
+       01 · 身体零件私下互换区（12条真实感旧帖）
+       ======================================================================== -->
+  <section class="view" id="view-market">
+    <div class="red-banner">01 · 身体零件私下互换区 // 当面交易，概不退换，切勿带警察或家属</div>
+    <h2 class="stretch-title" style="font-size:22px; margin:12px 0 24px;">多余的器官别随便扔，有人正缺</h2>
+    <p style="font-size:12px; color:#999;">点击任意一条帖子查看 2001 年暗室实拍图、详细说明，并可直接私信发帖人。</p>
+
+    <table class="market-table">
+      <thead>
+        <tr>
+          <th style="width:74px;">分类</th>
+          <th>帖子标题（点击展开实拍与私信）</th>
+          <th style="width:110px;">发帖人</th>
+          <th style="width:96px;">日期</th>
+        </tr>
+      </thead>
+      <tbody id="market-tbody"></tbody>
+    </table>
+
+    <div id="market-detail"></div>
+  </section>
+
+  <!-- ========================================================================
+       02 · 302室猫眼：门外站着什么？
+       ======================================================================== -->
+  <section class="view" id="view-peephole">
+    <div class="red-banner">02 · 302室猫眼 // 凌晨 03:14 // 门外声控灯坏了，每几秒闪一次</div>
+    <div class="peephole-wrap">
+      <div style="margin-bottom:10px; text-align:center;">
+        <h2 class="stretch-title" style="font-size:20px; margin-bottom:18px;">别出声，按住画面贴近猫眼看外面</h2>
+        <div id="peephole-status" style="color:var(--red-bright); font-family:var(--font-mono); font-size:13px;">
+          阶段 1/6：楼道里黑漆漆的，按住下方按钮或猫眼画面凑近看
+        </div>
+      </div>
+
+      <div class="peephole-ring" id="peephole-ring">
+        <canvas id="peephole-canvas" width="240" height="240"></canvas>
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+        <button id="btn-peep-hold" class="danger">[ 按住不放：把眼睛贴在猫眼上 ]</button>
+        <button onclick="PeepholeMod.reset()">[ 退回屋里反锁门（重置） ]</button>
+      </div>
+      <p style="font-size:12px; color:#888; margin-top:10px; max-width:480px; text-align:center;">
+        提示：声控灯每隔几秒会自动熄灭再亮起。每次灯光重新亮起时，外面的东西都会离门更近一步。
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       03 · 畸变标本暗室（6例可交互闪光灯微距活体标本）
+       ======================================================================== -->
+  <section class="view" id="view-specimens">
+    <div class="red-banner">03 · 畸变标本暗室 // 地下室断电，仅靠你手里的手电筒照明</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;" id="specimen-tabs"></div>
+
+    <canvas id="specimen-canvas" width="280" height="210"></canvas>
+
+    <div style="max-width:780px; margin:0 auto;">
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="danger" onclick="SpecimenMod.flashPhoto()">[ 按下强光闪光灯拍照 ]</button>
+        <button onclick="SpecimenMod.poke()">[ 用金属探针戳刺标本 ]</button>
+        <button onclick="SpecimenMod.toggleNote()">[ 查看大白话病历记录 ]</button>
+      </div>
+      <div id="specimen-note" class="raw-box" style="display:none; font-size:13px; color:#ccc;"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       04 · 墙里面有人在敲墙
+       ======================================================================== -->
+  <section class="view view-full" id="view-wall">
+    <div class="red-banner">04 · 墙里面有人在敲墙 // 这面墙后面本来是承重实心墙，没有隔壁房间</div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin:8px 0; flex-wrap:wrap; gap:8px;">
+      <span id="wall-status" style="font-size:13px; color:var(--fg);">用鼠标点击水泥墙任意位置敲墙（已敲击 0 次）</span>
+      <button onclick="WallMod.reset()">[ 用水泥重新糊死墙面 ]</button>
+    </div>
+    <canvas id="wall-canvas" width="280" height="200"></canvas>
+  </section>
+
+  <!-- ========================================================================
+       05 · 幸福一家人老照片（暗房显影台）
+       ======================================================================== -->
+  <section class="view" id="view-photos">
+    <div class="red-banner">05 · 幸福一家人老照片 // 暗房显影台 // 拉高暗部曝光看看阴影里站着谁</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;" id="photo-tabs"></div>
+
+    <div class="darkroom-layout">
+      <div>
+        <canvas id="photo-canvas" width="240" height="180"></canvas>
+        <div id="photo-caption" class="raw-box" style="margin-top:10px; font-size:14px;"></div>
+      </div>
+      <div class="raw-box-red">
+        <div style="font-weight:bold; margin-bottom:12px; color:var(--red-bright);">暗房冲洗参数调节</div>
+        <div style="margin-bottom:14px;">
+          <label>暗部曝光拉升：<span id="val-exp">0</span>%</label>
+          <input type="range" id="sl-exp" min="0" max="100" value="0" oninput="PhotoMod.update()" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label>化学显影液浓度：<span id="val-dev">0</span>%</label>
+          <input type="range" id="sl-dev" min="0" max="100" value="0" oninput="PhotoMod.update()" />
+        </div>
+        <div style="margin-bottom:14px;">
+          <label><input type="checkbox" id="chk-inv" onchange="PhotoMod.update()" /> 底片反色显影</label>
+        </div>
+        <p style="font-size:12px; color:#888; line-height:1.7;">
+          冲洗说明：这些照片在正常光线下看起来都很普通。把“暗部曝光”和“显影液浓度”往右拉，照片背后藏着的东西会慢慢浮出来。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       06 · 1999年异常录音带（可变速/倒放）
+       ======================================================================== -->
+  <section class="view" id="view-tapes">
+    <div class="red-banner">06 · 1999年异常录音带 // 磁带已发霉 // 试着调慢速度或开启【磁带倒放】</div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin:12px 0;" id="tape-tabs"></div>
+
+    <canvas id="tape-osc-canvas" width="600" height="150"></canvas>
+
+    <div class="raw-box" style="margin-top:10px;">
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="danger" id="btn-tape-play" onclick="TapeMod.togglePlay()">[ 播放磁带 ]</button>
+        <label style="font-size:12px;">
+          播放倍速：<strong id="tape-speed-val">1.0x</strong>
+          <input type="range" id="tape-speed" min="0.4" max="1.8" step="0.1" value="1.0" style="width:130px; vertical-align:middle;" oninput="TapeMod.updateSpeed()" />
+        </label>
+        <label style="font-size:12px; color:var(--red-bright);">
+          <input type="checkbox" id="tape-reverse" onchange="TapeMod.updateSpeed()" /> 开启磁带倒放
+        </label>
+      </div>
+      <div id="tape-transcript" style="font-family:var(--font-mono); font-size:13px; line-height:1.9; min-height:170px; background:#030303; border:1px solid #333; padding:10px;"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       07 · 畸变自检表：测测你是不是已经开始变形了
+       ======================================================================== -->
+  <section class="view" id="view-selftest">
+    <div class="red-banner">07 · 畸变自检表 // 共 6 项生理与认知核查 // 请如实作答</div>
+    <div id="selftest-stage" class="raw-box" style="margin-top:14px; min-height:420px; padding:18px;"></div>
+  </section>
+
+  <!-- ========================================================================
+       08 · 1999-2026 幸存者留言墙
+       ======================================================================== -->
+  <section class="view" id="view-guestbook">
+    <div class="red-banner">08 · 1999-2026 幸存者留言墙 // 这里留下的话偶尔会自己变样</div>
+    <div class="raw-box-red" style="margin:12px 0;">
+      <div style="margin-bottom:6px; font-size:13px;">写下你的留言（提交后请注意观察你写的话）：</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <input type="text" id="gb-input" placeholder="在这里输入你想说的话..." style="flex:1; min-width:220px; background:#000; color:var(--fg); border:1px solid var(--fg); padding:6px; font-family:inherit;" />
+        <button class="danger" onclick="GuestbookMod.post()">[ 发送留言 ]</button>
+      </div>
+    </div>
+    <div id="gb-list" class="raw-box" style="max-height:58vh; overflow-y:auto;"></div>
+  </section>
+
+  <!-- ========================================================================
+       09 · 隐藏终局：浴室雾镜
+       ======================================================================== -->
+  <section class="view" id="view-mirror">
+    <div class="red-banner">09 · 浴室雾镜 // 用鼠标把镜子上的水汽擦开，看看里面的人是不是你</div>
+    <div style="text-align:center; margin-top:8px;">
+      <span id="mirror-hint" style="font-size:13px; color:#bbb;">按住鼠标左键在镜面上来回擦拭雾气（已擦开 0%）</span>
+    </div>
+    <canvas id="mirror-canvas" width="280" height="210"></canvas>
+    <div id="mirror-ending" style="display:none; max-width:560px; margin:12px auto;" class="raw-box-red">
+      <div style="font-size:16px; color:var(--red-bright); font-weight:bold; margin-bottom:8px;">
+        镜子里的人没有跟着你动。它在对着你笑。
+      </div>
+      <p style="font-size:13px; margin-bottom:12px;">
+        你刚才往左移，它却把头往右拧了过去。你现在终于肯承认，这具身体早就换人住了吗？
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="danger" onclick="MirrorMod.accept()">[ 承认自己已经变形 ]</button>
+        <button onclick="App.resetAll()">[ 强制切断连接并重置一切 ]</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部常驻原始黑白控制台 -->
+  <footer id="bottom-bar">
+    <div>
+      <button onclick="App.go('home')">[ 返回首页 ]</button>
+      <span style="margin-left:8px;">当前位置：<strong id="bar-loc">2002年废弃站首页</strong></span>
+    </div>
+    <div>
+      <span>异变度：<strong id="bar-corrupt" style="color:var(--red-bright);">0%</strong></span>
+      <span style="margin:0 8px;">|</span>
+      <button id="bar-sound" onclick="SoundEngine.toggle()">[ 声音：关 ]</button>
+      <button onclick="App.resetAll()" style="margin-left:6px;">[ 强制镇静/重置 ]</button>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       引擎 1：2001年暗室闪光灯低像素实拍 Canvas 渲染器 (Bayer 4x4 抖动 + ISO3200噪点)
+       ========================================================================== */
+    const DarkroomFX = {
+      bayer4: [
+        [0, 8, 2, 10],
+        [12, 4, 14, 6],
+        [3, 11, 1, 9],
+        [15, 7, 13, 5]
+      ],
+
+      // 对任意低分辨率 Canvas 施加闪光灯过曝衰减、噪点与有序抖动
+      applyFilm(ctx, w, h, opts = {}) {
+        const img = ctx.getImageData(0, 0, w, h);
+        const d = img.data;
+        const noiseAmt = opts.noise !== undefined ? opts.noise : 26;
+        const flashX = opts.flashX !== undefined ? opts.flashX : w * 0.5;
+        const flashY = opts.flashY !== undefined ? opts.flashY : h * 0.48;
+        const flashR = opts.flashR !== undefined ? opts.flashR : Math.max(w, h) * 0.72;
+        const invert = !!opts.invert;
+        const greenTint = !!opts.greenTint;
+
+        for (let y = 0; y < h; y++) {
+          const by = y & 3;
+          for (let x = 0; x < w; x++) {
+            const idx = (y * w + x) * 4;
+            const dist = Math.hypot(x - flashX, y - flashY) / flashR;
+            const falloff = Math.max(0.06, 1 - dist * dist * 0.92);
+            const n = (Math.random() - 0.5) * noiseAmt;
+            const bayer = (this.bayer4[by][x & 3] - 7.5) * 2.2;
+
+            let r = d[idx] * falloff + n + bayer;
+            let g = d[idx + 1] * falloff + n + bayer;
+            let b = d[idx + 2] * falloff + n + bayer;
+
+            if (greenTint) { g *= 1.15; r *= 0.86; b *= 0.82; }
+            if (invert) { r = 255 - r; g = 255 - g; b = 255 - b; }
+
+            d[idx] = r < 0 ? 0 : r > 255 ? 255 : r;
+            d[idx + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+            d[idx + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+      },
+
+      // 绘制恐怖谷暗室人脸（额骨高光、漆黑深陷眼窝、反光小瞳孔、拉长下颌、参差白牙）
+      drawUncannyFace(ctx, cx, cy, scale, opts = {}) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+
+        const lookX = opts.lookX || 0;
+        const lookY = opts.lookY || 0;
+        const jaw = opts.jaw || 0; // 0 ~ 1 下颌拉长
+        const wideEyes = opts.wideEyes || 0;
+        const smile = opts.smile || 0;
+
+        // 苍白过曝面部底影（非圆形，拉长颧骨与下颌）
+        const grad = ctx.createRadialGradient(0, -14, 4, 0, 6, 56);
+        grad.addColorStop(0, "#edeae0");
+        grad.addColorStop(0.55, "#8f8b80");
+        grad.addColorStop(1, "#090909");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, -48);
+        ctx.bezierCurveTo(34, -46, 36, -6, 26, 22 + jaw * 18);
+        ctx.bezierCurveTo(16, 48 + jaw * 24, -16, 48 + jaw * 24, -26, 22 + jaw * 18);
+        ctx.bezierCurveTo(-36, -6, -34, -46, 0, -48);
+        ctx.fill();
+
+        // 深陷漆黑眼窝
+        const eyeSep = 15 + wideEyes * 4;
+        [-1, 1].forEach(side => {
+          const ex = side * eyeSep;
+          const ey = -10;
+          ctx.fillStyle = "#040404";
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, 9.5, 6.5 + wideEyes * 2, side * 0.12, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (!opts.noEyes) {
+            // 暗处湿润反光微小瞳孔
+            ctx.fillStyle = "#cfccc2";
+            ctx.beginPath();
+            ctx.ellipse(ex + lookX * 3, ey + lookY * 2, 4.2, 2.6, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "#000";
+            ctx.beginPath();
+            ctx.arc(ex + lookX * 3.5, ey + lookY * 2.2, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+            // 闪光灯针尖高光
+            ctx.fillStyle = "#fff";
+            ctx.fillRect(ex + lookX * 3.5 - 1, ey + lookY * 2.2 - 1, 1.2, 1.2);
+          }
+        });
+
+        // 鼻梁阴影与漆黑鼻孔
+        ctx.fillStyle = "rgba(0,0,0,0.65)";
+        ctx.beginPath();
+        ctx.moveTo(-4, 4); ctx.lineTo(0, -4); ctx.lineTo(4, 4);
+        ctx.fill();
+        ctx.fillStyle = "#030303";
+        ctx.fillRect(-4, 5, 2.5, 2.5);
+        ctx.fillRect(1.5, 5, 2.5, 2.5);
+
+        // 嘴部裂隙与参差白牙
+        const my = 20 + jaw * 10;
+        const mw = 14 + smile * 14;
+        const mh = 3 + jaw * 15;
+        ctx.fillStyle = "#030303";
+        ctx.beginPath();
+        ctx.moveTo(-mw, my - smile * 8);
+        ctx.quadraticCurveTo(0, my - mh * 0.4, mw, my - smile * 8);
+        ctx.quadraticCurveTo(0, my + mh, -mw, my - smile * 8);
+        ctx.fill();
+
+        if (jaw > 0.25 || smile > 0.35) {
+          ctx.fillStyle = "#d9d5c8";
+          for (let tx = -mw + 4; tx < mw - 4; tx += 4.5) {
+            ctx.fillRect(tx, my - mh * 0.25, 2.8, 4.5);
+          }
+        }
+        ctx.restore();
+      }
+    };
+
+    /* ==========================================================================
+       引擎 2：纯 Web Audio API 物理恐怖声学引擎
+       ========================================================================== */
+    const SoundEngine = {
+      ctx: null,
+      master: null,
+      enabled: false,
+      humOsc: null,
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();
+          this.master = this.ctx.createGain();
+          this.master.gain.value = 0.24;
+          this.master.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === "suspended") this.ctx.resume();
+      },
+
+      autoWake() {
+        if (!this.enabled) this.toggle(true);
+      },
+
+      toggle(forceOn) {
+        this.enabled = forceOn !== undefined ? forceOn : !this.enabled;
+        const txt = this.enabled ? "[ 声音：开 ]" : "[ 声音：关 ]";
+        document.getElementById("bar-sound").textContent = txt;
+        const hb = document.getElementById("home-audio-btn");
+        if (hb) hb.textContent = this.enabled ? "[ 关闭环境电流声 ]" : "[ 打开环境电流声 ]";
+
+        if (this.enabled) {
+          this.init();
+          this.master.gain.setTargetAtTime(0.24, this.ctx.currentTime, 0.08);
+          this.startHum();
+        } else if (this.master) {
+          this.master.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.08);
+          this.stopHum();
+          TapeMod.stopAudio();
+        }
+      },
+
+      // 50Hz 老旧日光灯镇流器嗡鸣
+      startHum() {
+        if (this.humOsc || !this.ctx) return;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        const f = this.ctx.createBiquadFilter();
+        o.type = "sawtooth";
+        o.frequency.value = 50;
+        f.type = "lowpass";
+        f.frequency.value = 135;
+        g.gain.value = 0.06;
+        o.connect(f); f.connect(g); g.connect(this.master);
+        o.start();
+        this.humOsc = o;
+      },
+
+      stopHum() {
+        try { if (this.humOsc) this.humOsc.stop(); } catch (e) {}
+        this.humOsc = null;
+      },
+
+      // 相机闪光灯电容充电高频啸叫 + 快门咔嚓
+      playCameraFlash() {
+        if (!this.enabled || !this.ctx) return;
+        const t = this.ctx.currentTime;
+        // 快门咔嚓
+        const buf = this.ctx.createBuffer(1, this.ctx.sampleRate * 0.04, this.ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 180);
+        const src = this.ctx.createBufferSource(); src.buffer = buf;
+        const g1 = this.ctx.createGain(); g1.gain.value = 0.5;
+        src.connect(g1); g1.connect(this.master);
+        src.start(t);
+
+        // 电容充电啸叫 2kHz -> 7.5kHz
+        const o = this.ctx.createOscillator();
+        const g2 = this.ctx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(2000, t + 0.05);
+        o.frequency.exponentialRampToValueAtTime(7500, t + 1.3);
+        g2.gain.setValueAtTime(0.05, t + 0.05);
+        g2.gain.exponentialRampToValueAtTime(0.0005, t + 1.4);
+        o.connect(g2); g2.connect(this.master);
+        o.start(t + 0.05); o.stop(t + 1.45);
+      },
+
+      // 真实混凝土敲墙声（muffled=true 模拟墙内传出的沉闷敲击）
+      playKnock(muffled = false) {
+        if (!this.enabled || !this.ctx) return;
+        const t = this.ctx.currentTime;
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        const f = this.ctx.createBiquadFilter();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(muffled ? 115 : 190, t);
+        o.frequency.exponentialRampToValueAtTime(38, t + 0.09);
+        f.type = "lowpass";
+        f.frequency.value = muffled ? 210 : 620;
+        g.gain.setValueAtTime(muffled ? 0.42 : 0.34, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.11);
+        o.connect(f); f.connect(g); g.connect(this.master);
+        o.start(t); o.stop(t + 0.12);
+      },
+
+      // 低沉心跳声
+      playHeartbeat() {
+        if (!this.enabled || !this.ctx) return;
+        const t = this.ctx.currentTime;
+        [0, 0.22].forEach((offset, i) => {
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(i === 0 ? 64 : 52, t + offset);
+          o.frequency.exponentialRampToValueAtTime(28, t + offset + 0.14);
+          g.gain.setValueAtTime(0.35, t + offset);
+          g.gain.exponentialRampToValueAtTime(0.001, t + offset + 0.16);
+          o.connect(g); g.connect(this.master);
+          o.start(t + offset); o.stop(t + offset + 0.18);
+        });
+      }
+    };
+
+    /* ==========================================================================
+       核心调度与全局异变度污染系统
+       ========================================================================== */
+    const App = {
+      current: "home",
+      corruption: 0,
+      mouse: { x: window.innerWidth / 2, y: window.innerHeight / 2, lastMove: Date.now() },
+      lastAction: "刚进网站，到处乱看",
+      locNames: {
+        home: "2002年废弃站首页",
+        market: "01 · 身体零件私下互换区",
+        peephole: "02 · 302室猫眼",
+        specimens: "03 · 畸变标本暗室",
+        wall: "04 · 墙里面有人在敲墙",
+        photos: "05 · 幸福一家人老照片",
+        tapes: "06 · 1999年异常录音带",
+        selftest: "07 · 畸变自检表",
+        guestbook: "08 · 幸存者留言墙",
+        mirror: "09 · 浴室雾镜"
+      },
+
+      addCorrupt(n, actionDesc) {
+        this.corruption = Math.min(100, this.corruption + n);
+        if (actionDesc) this.lastAction = actionDesc;
+        document.getElementById("bar-corrupt").textContent = Math.floor(this.corruption) + "%";
+        this.checkPollution();
+      },
+
+      checkPollution() {
+        if (this.corruption >= 35) {
+          document.getElementById("whisper-l").textContent = "它在看你它在看你别回头它就站在你椅子后面它在数你的呼吸";
+        }
+        if (this.corruption >= 70 && Math.random() < 0.35) {
+          this.triggerCreepHand();
+        }
+      },
+
+      triggerSubliminal() {
+        const box = document.getElementById("subliminal-flash");
+        const c = document.getElementById("subliminal-canvas");
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#000"; ctx.fillRect(0, 0, 240, 180);
+        DarkroomFX.drawUncannyFace(ctx, 120, 92, 2.2, { jaw: 0.9, smile: 0.8, wideEyes: 0.8 });
+        DarkroomFX.applyFilm(ctx, 240, 180, { noise: 50, invert: Math.random() < 0.5 });
+        box.style.display = "block";
+        setTimeout(() => { box.style.display = "none"; }, 75);
+      },
+
+      triggerCreepHand() {
+        const c = document.getElementById("edge-hand-canvas");
+        const ctx = c.getContext("2d");
+        ctx.clearRect(0, 0, 90, 80);
+        ctx.fillStyle = "#cfc9bc";
+        // 五根细长苍白手指从右侧边缘伸出
+        for (let i = 0; i < 5; i++) {
+          const y = 12 + i * 13;
+          ctx.fillRect(18 + (i % 2) * 8, y, 72, 6);
+          ctx.fillStyle = "#333"; ctx.fillRect(18 + (i % 2) * 8, y + 1, 5, 4);
+          ctx.fillStyle = "#cfc9bc";
+        }
+        c.classList.add("creep");
+        setTimeout(() => c.classList.remove("creep"), 4800);
+      },
+
+      go(id) {
+        TapeMod.stopAudio();
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        document.getElementById("view-" + id).classList.add("active");
+        document.getElementById("bar-loc").textContent = this.locNames[id];
+        this.current = id;
+        window.scrollTo(0, 0);
+        this.addCorrupt(3, "进了" + this.locNames[id]);
+
+        if (id === "peephole") PeepholeMod.start();
+        if (id === "specimens") SpecimenMod.draw();
+        if (id === "wall") WallMod.draw();
+        if (id === "photos") PhotoMod.update();
+        if (id === "selftest") SelfTestMod.render();
+        if (id === "mirror") MirrorMod.start();
+      },
+
+      resetAll() {
+        this.corruption = 0;
+        document.getElementById("bar-corrupt").textContent = "0%";
+        document.getElementById("edge-hand-canvas").classList.remove("creep");
+        WallMod.reset();
+        PeepholeMod.reset();
+        MirrorMod.reset();
+        TapeMod.stopAudio();
+        this.go("home");
+      }
+    };
+
+    /* ==========================================================================
+       首页：门缝暗室实拍 + 8个直白入口
+       ========================================================================== */
+    const HomeMod = {
+      doorOpen: 0.14,
+      portals: [
+        { id: "market", title: "01 · 身体零件私下互换区", desc: "12条真实旧帖：后背长磨牙、多出来的七根手指、求购用旧的脸皮（可私信卖家）" },
+        { id: "peephole", title: "02 · 302室猫眼：门外站着什么？", desc: "声控灯每几秒闪一次，按住猫眼看门外那个邻居怎么一步步贴到玻璃上" },
+        { id: "specimens", title: "03 · 畸变标本暗室（6例活体）", desc: "地下室断电，用手电筒照亮复瞳症、十二指手掌、腹腔笑口，可闪光灯拍照与戳刺" },
+        { id: "wall", title: "04 · 墙里面有人在敲墙", desc: "这面承重墙后面根本没有房间。你敲一下，里面会回敲，敲多了墙皮会裂开" },
+        { id: "photos", title: "05 · 幸福一家人老照片（暗房）", desc: "5张温馨全家福，拉高暗部曝光和显影液，看看阴影里多出来的那个人" },
+        { id: "tapes", title: "06 · 1999年异常录音带", desc: "5盘发霉磁带，支持实时放慢倍速与【倒放】，听清里面藏着的血红暗语" },
+        { id: "selftest", title: "07 · 畸变自检表（测你变形没）", desc: "含12秒真实视网膜人脸残像实验、脉搏停跳测试与确诊通知书" },
+        { id: "guestbook", title: "08 · 1999-2026 幸存者留言墙", desc: "失踪前留下的真实帖子。你可以在底部发帖，但你的字很快会被别人改掉" }
+      ],
+
+      init() {
+        document.getElementById("visitor-res").textContent = `${window.innerWidth} x ${window.innerHeight}`;
+        setInterval(() => {
+          document.getElementById("visitor-time").textContent = new Date().toLocaleTimeString("zh-CN", { hour12: false });
+          if (App.corruption > 35 && Math.random() < 0.06) App.triggerSubliminal();
+        }, 1000);
+
+        const grid = document.getElementById("home-portals");
+        this.portals.forEach((p, idx) => {
+          const el = document.createElement("div");
+          el.className = "portal-item " + (idx % 2 === 0 ? "skew-a" : "skew-b");
+          el.innerHTML = `<canvas width="160" height="80" id="thumb-${p.id}"></canvas>
+                          <div class="portal-title">${p.title}</div>
+                          <div class="portal-desc">${p.desc}</div>`;
+          el.onclick = () => App.go(p.id);
+          grid.appendChild(el);
+          this.drawThumb(p.id, idx);
+        });
+
+        // 首页门缝 12fps 刷新
+        setInterval(() => {
+          if (App.current === "home") this.drawDoor();
+        }, 85);
+      },
+
+      drawThumb(id, idx) {
+        const c = document.getElementById("thumb-" + id);
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#040404"; ctx.fillRect(0, 0, 160, 80);
+        if (idx % 2 === 0) {
+          DarkroomFX.drawUncannyFace(ctx, 80, 44, 0.72, { jaw: idx * 0.12, smile: 0.4 });
+        } else {
+          ctx.fillStyle = "#888";
+          for (let i = 0; i < 6; i++) ctx.fillRect(20 + i * 22, 10, 6, 60);
+          DarkroomFX.drawUncannyFace(ctx, 80, 42, 0.55, { wideEyes: 0.6 });
+        }
+        DarkroomFX.applyFilm(ctx, 160, 80, { noise: 34, greenTint: idx % 3 === 0 });
+      },
+
+      drawDoor() {
+        const c = document.getElementById("home-door-canvas");
+        const ctx = c.getContext("2d");
+        const w = c.width, h = c.height;
+        const idleSec = (Date.now() - App.mouse.lastMove) / 1000;
+        if (idleSec > 3) this.doorOpen = Math.min(0.68, this.doorOpen + 0.008);
+        else this.doorOpen = Math.max(0.14, this.doorOpen - 0.015);
+
+        ctx.fillStyle = "#030303"; ctx.fillRect(0, 0, w, h);
+        // 门缝宽度
+        const gap = Math.floor(w * this.doorOpen);
+        const gx = Math.floor((w - gap) / 2);
+
+        // 门缝里的脸
+        ctx.save();
+        ctx.beginPath(); ctx.rect(gx, 0, gap, h); ctx.clip();
+        const lx = (App.mouse.x / window.innerWidth - 0.5) * 2;
+        const ly = (App.mouse.y / window.innerHeight - 0.5) * 2;
+        DarkroomFX.drawUncannyFace(ctx, w * 0.52, h * 0.48, 1.35, { lookX: lx, lookY: ly, jaw: this.doorOpen * 0.5, smile: 0.25 });
+        ctx.restore();
+
+        // 两侧木门边缘
+        ctx.fillStyle = "#161513";
+        ctx.fillRect(0, 0, gx, h);
+        ctx.fillRect(gx + gap, 0, w - gx - gap, h);
+        ctx.strokeStyle = "#555";
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.moveTo(gx + gap, 0); ctx.lineTo(gx + gap, h); ctx.stroke();
+
+        DarkroomFX.applyFilm(ctx, w, h, { noise: 28, flashX: w / 2, flashY: h / 2 });
+      }
+    };
+
+    /* ==========================================================================
+       模块 01：身体零件私下互换区（12条真实感旧帖 + 私信卖家）
+       ========================================================================== */
+    const MarketMod = {
+      posts: [
+        { tag: "[急换]", cls: "tag-urgent", title: "我后背长出一排整齐的磨牙，夜里总咬被子，换一副能睡着觉的眼皮", user: "老周_302", date: "2002-10-19", detail: "上个月开始后背肩胛骨中间发痒，拿镜子反着照才看见长了十四颗白牙，特别整齐。每晚躺下就咯吱咯吱咬床单，我已经七天没合眼了。谁有多余的、能彻底闭紧的眼皮跟我换？", drawType: "teeth" },
+        { tag: "[出售]", cls: "tag-sell", title: "多出来的七根手指，已用白酒泡着，但指甲每周还在长", user: "菜场阿芳", date: "2002-10-14", detail: "去年冬天左手肘窝里自己长出来的，找诊所切了泡在二锅头罐子里。奇怪的是每到星期三指甲就顶到瓶盖，剪了又长。便宜转给需要接指的人。", drawType: "fingers" },
+        { tag: "[求购]", cls: "tag-buy", title: "一张别人用旧了的脸皮，我原来的笑不起来，照镜子像别人", user: "无名氏88", date: "2002-10-08", detail: "不需要太年轻，只要嘴角能正常往上弯就行。我现在的脸僵得像糊了一层干浆糊，昨天对着镜子笑，眼皮没动，嘴角裂出血了。", drawType: "face" },
+        { tag: "[交换]", cls: "tag-urgent", title: "左耳每天凌晨三点能听见楼下死了十年的邻居说话，谁要？", user: "林先生", date: "2002-09-29", detail: "听得特别清楚，全是絮絮叨叨叫我下去给他开门。我拿棉花堵死也没用，声音是从耳骨里面传出来的。换一只彻底聋了的耳朵。", drawType: "ear" },
+        { tag: "[急转]", cls: "tag-sell", title: "多长出来的一截舌头，总在我睡着时自己学我妈说话", user: "小陈99", date: "2002-09-22", detail: "藏在舌根下面，平时看不出来。室友说我半夜张着嘴，里面用我去世三年的母亲的声音喊他名字。免费送，只要你帮我割干净。", drawType: "mouth" },
+        { tag: "[求换]", cls: "tag-buy", title: "我的影子比我高半米，而且走路不同步，换一个正常影子", user: "夜班门卫", date: "2002-09-15", detail: "路灯底下最明显，我停下来抽烟，它还往前走两步再转头看我。有没有人不怕这个的，跟我换一下。", drawType: "shadow" },
+        { tag: "[出售]", cls: "tag-sell", title: "一颗从胸口咳出来的完好眼球，还带着半截视神经，一直盯着天花板", user: "咳血者", date: "2002-09-04", detail: "前天夜里嗓子眼发堵，吐在洗脸盆里就是这玩意。冲水冲不走，它会自己转过来盯着水龙头。泡在盐水里还活蹦乱跳。", drawType: "eye" },
+        { tag: "[急换]", cls: "tag-urgent", title: "膝盖往反方向弯了，现在只能像狗一样趴着走，求换一双正常小腿", user: "四楼老王", date: "2002-08-27", detail: "不疼，就是站不直了，而且爬起来特别快。邻居看见我吓得报了警，我现在不敢出门。", drawType: "fingers" },
+        { tag: "[求购]", cls: "tag-buy", title: "高价收一根能正常发声的喉管，我现在的喉咙里全是湿泥巴味", user: "哑巴李", date: "2002-08-19", detail: "一开口说话就冒冷风，录下来放给自己听全是好几个人叠在一起的声音。", drawType: "mouth" },
+        { tag: "[交换]", cls: "tag-urgent", title: "我肚子上长了一道拉链一样的缝，里面经常有冰凉的手伸出来摸我", user: "缝合工", date: "2002-08-11", detail: "我用鱼线缝过三次，第二天早上全崩开了。谁胆子大跟我换肚皮，贴钱也行。", drawType: "teeth" },
+        { tag: "[出售]", cls: "tag-sell", title: "一整副昨晚完整蜕下来的旧人皮，连指甲盖都在，稍微有点潮", user: "蜕壳人", date: "2002-08-03", detail: "挂在阳台晾衣架上风吹着像站了个人，邻居老投诉。叠起来放编织袋里了，自提。", drawType: "face" },
+        { tag: "[急换]", cls: "tag-urgent", title: "我脑子里多了一个房间的记忆，谁能帮我把它抽走？", user: "失忆者04", date: "2002-07-26", detail: "我从来没去过那间刷着绿漆的地下室，但我闭上眼就能闻到里面的福尔马林味，还知道铁门反锁的密码。", drawType: "eye" }
+      ],
+      activePost: null,
+
+      init() {
+        const tb = document.getElementById("market-tbody");
+        this.posts.forEach((p, i) => {
+          const tr = document.createElement("tr");
+          tr.className = "post-row";
+          tr.innerHTML = `<td class="${p.cls}">${p.tag}</td><td>${p.title}</td><td>${p.user}</td><td style="font-family:var(--font-mono); font-size:11px;">${p.date}</td>`;
+          tr.onclick = () => this.openPost(i);
+          tb.appendChild(tr);
+        });
+      },
+
+      openPost(i) {
+        this.activePost = this.posts[i];
+        App.addCorrupt(4, "查看了器官交易帖：" + this.activePost.title.slice(0, 10));
+        const d = document.getElementById("market-detail");
+        d.style.display = "block";
+        d.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:16px; color:var(--red-bright);">${this.activePost.tag} ${this.activePost.title}</strong>
+            <button onclick="document.getElementById('market-detail').style.display='none'">[ 关闭帖子 ]</button>
+          </div>
+          <div style="display:grid; grid-template-columns:240px 1fr; gap:14px; align-items:start;">
+            <div>
+              <canvas id="market-photo" width="240" height="180" style="width:100%; border:1px solid #666; image-rendering:pixelated;"></canvas>
+              <div style="font-size:11px; color:#888; font-family:var(--font-mono); margin-top:4px;">IMG_2002_FLASH.JPG // 暗室实拍</div>
+            </div>
+            <div>
+              <p style="margin-bottom:10px; line-height:1.8;">${this.activePost.detail}</p>
+              <div style="font-size:12px; color:var(--mold); margin-bottom:6px;">私信发帖人（${this.activePost.user} · 当前在线）：</div>
+              <div class="chat-box" id="market-chat">
+                <div style="color:#888;">[系统] 已接通地下私信，对方正在盯着你的输入框...</div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
+                <button onclick="MarketMod.send('怎么交易？在哪见面？')">问：在哪见面？</button>
+                <button onclick="MarketMod.send('这东西还在动吗？')">问：还在动吗？</button>
+                <button onclick="MarketMod.send('你现在还是人吗？')">问：你还是人吗？</button>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <input type="text" id="market-msg-in" placeholder="自己打字问他..." style="flex:1; background:#000; color:var(--fg); border:1px solid #666; padding:4px 6px; font-family:inherit;" />
+                <button class="danger" onclick="MarketMod.send()">[ 发送 ]</button>
+              </div>
+            </div>
+          </div>
+        `;
+        this.drawPostPhoto(this.activePost.drawType);
+        d.scrollIntoView({ behavior: "smooth" });
+      },
+
+      drawPostPhoto(type) {
+        const c = document.getElementById("market-photo");
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#050505"; ctx.fillRect(0, 0, 240, 180);
+        if (type === "face" || type === "shadow") {
+          DarkroomFX.drawUncannyFace(ctx, 120, 92, 1.4, { jaw: 0.6, smile: 0.7 });
+        } else if (type === "teeth" || type === "mouth") {
+          ctx.fillStyle = "#4a3f3a"; ctx.fillRect(20, 20, 200, 140);
+          ctx.fillStyle = "#080202"; ctx.beginPath(); ctx.ellipse(120, 90, 80, 28, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#e0dcd0";
+          for (let x = 52; x < 188; x += 12) {
+            ctx.fillRect(x, 68, 9, 16);
+            ctx.fillRect(x, 96, 9, 16);
+          }
+        } else if (type === "fingers") {
+          ctx.fillStyle = "#c8c2b6";
+          for (let i = 0; i < 7; i++) {
+            ctx.save(); ctx.translate(45 + i * 24, 165); ctx.rotate((i - 3) * 0.14);
+            ctx.fillRect(-5, -110, 10, 110);
+            ctx.fillStyle = "#3a3530"; ctx.fillRect(-4, -110, 8, 12);
+            ctx.restore();
+          }
+        } else {
+          ctx.fillStyle = "#dedbd0"; ctx.beginPath(); ctx.arc(120, 90, 44, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#050505"; ctx.beginPath(); ctx.arc(120, 90, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#fff"; ctx.fillRect(114, 83, 4, 4);
+        }
+        DarkroomFX.applyFilm(ctx, 240, 180, { noise: 32 });
+      },
+
+      send(preset) {
+        const inp = document.getElementById("market-msg-in");
+        const txt = preset || inp.value.trim();
+        if (!txt) return;
+        if (!preset) inp.value = "";
+        const box = document.getElementById("market-chat");
+        box.innerHTML += `<div style="margin:4px 0; color:#dedbd0;">你：${txt}</div>`;
+        box.scrollTop = box.scrollHeight;
+
+        setTimeout(() => {
+          const replies = [
+            `不用见面，你刚才${App.lastAction}的时候，我已经顺着网线看清你房间格局了。`,
+            `还在动，而且刚听见你敲键盘的声音，它突然兴奋起来了。`,
+            `别问我是不是人了。你摸摸自己后颈，那里是不是也有一块硬邦邦的凸起？`,
+            `今晚三点别锁窗，我自己爬上来跟你换。`
+          ];
+          const rep = replies[Math.floor(Math.random() * replies.length)];
+          box.innerHTML += `<div style="margin:4px 0; color:var(--red-bright);">${this.activePost.user}：${rep}</div>`;
+          box.scrollTop = box.scrollHeight;
+          SoundEngine.playKnock(true);
+          App.addCorrupt(4);
+        }, 700);
+      }
+    };
+
+    /* ==========================================================================
+       模块 02：302室猫眼（6阶段步步逼近）
+       ========================================================================== */
+    const PeepholeMod = {
+      holding: false,
+      stage: 0, // 0..5
+      lightOn: true,
+      timer: null,
+      renderTimer: null,
+      texts: [
+        "阶段 1/6：声控灯亮了，空荡荡的漆黑楼道里好像没人。",
+        "阶段 2/6：楼道尽头站着一个歪着头的黑影，一动不动。",
+        "阶段 3/6：它走近了，脖子反常地拉长，正死死盯着你家门上的猫眼。",
+        "阶段 4/6：它的关节往反方向折着，四肢着地爬到了你家门口。",
+        "阶段 5/6：整张过曝惨白、嘴角裂到耳根的脸死死贴在猫眼玻璃外面，呼出白雾！",
+        "阶段 6/6：门把手正在剧烈转动！它在外面拼命拍门！"
+      ],
+
+      init() {
+        const holdBtn = document.getElementById("btn-peep-hold");
+        const ring = document.getElementById("peephole-ring");
+        const on = () => { this.holding = true; SoundEngine.autoWake(); };
+        const off = () => { this.holding = false; };
+        [holdBtn, ring].forEach(el => {
+          el.addEventListener("mousedown", on);
+          el.addEventListener("touchstart", on);
+        });
+        window.addEventListener("mouseup", off);
+        window.addEventListener("touchend", off);
+      },
+
+      start() {
+        if (this.timer) return;
+        // 声控灯每 2.8 秒明灭一次，每次重新亮起推进阶段
+        this.timer = setInterval(() => {
+          if (App.current !== "peephole") return;
+          this.lightOn = !this.lightOn;
+          if (this.lightOn && this.holding && this.stage < 5) {
+            this.stage++;
+            App.addCorrupt(6, "在302室猫眼偷看外面");
+            document.getElementById("peephole-status").textContent = this.texts[this.stage];
+            if (this.stage === 5) {
+              SoundEngine.playKnock(false);
+              setTimeout(() => SoundEngine.playKnock(false), 180);
+              setTimeout(() => SoundEngine.playKnock(false), 360);
+            }
+          }
+        }, 2400);
+
+        this.renderTimer = setInterval(() => {
+          if (App.current === "peephole") this.draw();
+        }, 80);
+      },
+
+      reset() {
+        this.stage = 0;
+        this.lightOn = true;
+        document.getElementById("peephole-status").textContent = this.texts[0];
+      },
+
+      draw() {
+        const c = document.getElementById("peephole-canvas");
+        const ctx = c.getContext("2d");
+        const w = c.width, h = c.height;
+        ctx.fillStyle = "#000"; ctx.fillRect(0, 0, w, h);
+
+        if (!this.holding) {
+          ctx.fillStyle = "#111"; ctx.beginPath(); ctx.arc(w / 2, h / 2, 18, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#555"; ctx.font = "11px SimSun"; ctx.textAlign = "center";
+          ctx.fillText("按住凑近猫眼", w / 2, h / 2 + 40);
+          return;
+        }
+
+        // 圆形鱼眼遮罩
+        ctx.save();
+        ctx.beginPath(); ctx.arc(w / 2, h / 2, w * 0.47, 0, Math.PI * 2); ctx.clip();
+
+        if (!this.lightOn) {
+          ctx.fillStyle = "#040404"; ctx.fillRect(0, 0, w, h);
+        } else {
+          // 昏暗发绿楼道透视
+          ctx.fillStyle = "#1c221b"; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = "#0a0c0a"; ctx.lineWidth = 2;
+          ctx.strokeRect(w * 0.25, h * 0.2, w * 0.5, h * 0.65);
+
+          if (this.stage === 1) {
+            ctx.fillStyle = "#070707";
+            ctx.fillRect(108, 76, 24, 92);
+            ctx.beginPath(); ctx.arc(124, 66, 12, 0, Math.PI * 2); ctx.fill();
+          } else if (this.stage === 2) {
+            ctx.fillStyle = "#060606"; ctx.fillRect(98, 95, 44, 110);
+            DarkroomFX.drawUncannyFace(ctx, 120, 68, 0.72, { jaw: 0.4, wideEyes: 0.5 });
+          } else if (this.stage === 3) {
+            DarkroomFX.drawUncannyFace(ctx, 120, 125, 1.25, { jaw: 0.7, smile: 0.6 });
+          } else if (this.stage >= 4) {
+            const shake = this.stage === 5 ? (Math.random() - 0.5) * 14 : 0;
+            DarkroomFX.drawUncannyFace(ctx, 120 + shake, 118 + shake, 2.35, { jaw: 0.95, smile: 1.0, wideEyes: 1.0 });
+          }
+        }
+        DarkroomFX.applyFilm(ctx, w, h, { noise: 30, greenTint: true });
+        ctx.restore();
+      }
+    };
+
+    /* ==========================================================================
+       模块 03：畸变标本暗室（全黑 + 鼠标手电筒 + 6例活体标本）
+       ========================================================================== */
+    const SpecimenMod = {
+      idx: 0,
+      poked: 0,
+      flashAlpha: 0,
+      mx: 140, my: 105,
+      list: [
+        { name: "标本01：复瞳症晚期", note: "病历大白话记录：这颗眼球是从302室下水道捞出来的。正常人只有一个瞳孔，它黑眼仁里面套着三颗独立转动的小眼球，手电筒照上去会怕光收缩。" },
+        { name: "标本02：增生手掌", note: "病历大白话记录：一只长了十二根细长手指的左手，关节全往手背方向反折。用铁针戳它，它会像大蜘蛛一样剧烈抽搐。" },
+        { name: "标本03：无面听觉体", note: "病历大白话记录：没有眼睛也没有鼻子，整张苍白的脸上长满了歪斜的耳朵，最下面那张嘴一直在无声地念叨什么。" },
+        { name: "标本04：腹腔笑口", note: "病历大白话记录：肚子正中间横向裂开的一道大口子，里面不是肠子，而是上下两排雪白整齐的牙床。" },
+        { name: "标本05：寄生双头影", note: "病历大白话记录：平时在暗处只能看见一张脸，按下【强光闪光灯】曝光的那一瞬间，能看清它太阳穴旁边还长着半张正在哭的脸。" },
+        { name: "标本06：镜中倒生脸", note: "病历大白话记录：倒挂在暗室天花板上的头颅，五官上下颠倒，但眼睛始终死死盯着拿手电筒的人。" }
+      ],
+
+      init() {
+        const tabs = document.getElementById("specimen-tabs");
+        this.list.forEach((s, i) => {
+          const b = document.createElement("button");
+          b.textContent = s.name;
+          b.onclick = () => {
+            this.idx = i;
+            document.getElementById("specimen-note").textContent = s.note;
+            App.addCorrupt(3, "观察了" + s.name);
+            this.draw();
+          };
+          tabs.appendChild(b);
+        });
+        document.getElementById("specimen-note").textContent = this.list[0].note;
+
+        const c = document.getElementById("specimen-canvas");
+        c.addEventListener("mousemove", e => {
+          const r = c.getBoundingClientRect();
+          this.mx = ((e.clientX - r.left) / r.width) * c.width;
+          this.my = ((e.clientY - r.top) / r.height) * c.height;
+        });
+
+        setInterval(() => {
+          if (App.current === "specimens") {
+            if (this.poked > 0) this.poked--;
+            if (this.flashAlpha > 0) this.flashAlpha = Math.max(0, this.flashAlpha - 0.12);
+            this.draw();
+          }
+        }, 70);
+      },
+
+      flashPhoto() {
+        SoundEngine.autoWake();
+        SoundEngine.playCameraFlash();
+        this.flashAlpha = 1;
+        const fl = document.getElementById("camera-flash");
+        fl.style.opacity = "0.92";
+        setTimeout(() => fl.style.opacity = "0", 60);
+        App.addCorrupt(5, "给畸变标本拍了闪光灯照片");
+      },
+
+      poke() {
+        SoundEngine.autoWake();
+        SoundEngine.playKnock(true);
+        this.poked = 16;
+        App.addCorrupt(4, "用金属探针戳刺标本");
+      },
+
+      toggleNote() {
+        const n = document.getElementById("specimen-note");
+        n.style.display = n.style.display === "none" ? "block" : "none";
+      },
+
+      draw() {
+        const c = document.getElementById("specimen-canvas");
+        const ctx = c.getContext("2d");
+        const w = c.width, h = c.height;
+        const jx = this.poked > 0 ? (Math.random() - 0.5) * 14 : 0;
+        const jy = this.poked > 0 ? (Math.random() - 0.5) * 14 : 0;
+
+        ctx.fillStyle = "#030303"; ctx.fillRect(0, 0, w, h);
+
+        // 根据标本索引绘制暗室实拍主体
+        ctx.save();
+        ctx.translate(jx, jy);
+        if (this.idx === 0) {
+          // 复瞳症晚期
+          ctx.fillStyle = "#dad6ca"; ctx.beginPath(); ctx.arc(140, 105, 62, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#8a0707"; ctx.lineWidth = 1.2;
+          for (let a = 0; a < 14; a++) {
+            ctx.beginPath(); ctx.moveTo(140 + Math.cos(a) * 60, 105 + Math.sin(a) * 60);
+            ctx.lineTo(140 + Math.cos(a) * 32, 105 + Math.sin(a) * 32); ctx.stroke();
+          }
+          ctx.fillStyle = "#040404"; ctx.beginPath(); ctx.arc(140, 105, 28, 0, Math.PI * 2); ctx.fill();
+          // 瞳孔内三颗独立小眼球
+          [[-8, -6], [9, -4], [0, 10]].forEach(([ox, oy]) => {
+            ctx.fillStyle = "#dedbd0"; ctx.beginPath(); ctx.arc(140 + ox, 105 + oy, 6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#000"; ctx.beginPath(); ctx.arc(140 + ox + (this.mx - 140) * 0.02, 105 + oy + (this.my - 105) * 0.02, 2.5, 0, Math.PI * 2); ctx.fill();
+          });
+        } else if (this.idx === 1) {
+          // 十二指增生手掌
+          ctx.fillStyle = "#c8c2b4";
+          ctx.beginPath(); ctx.ellipse(140, 155, 44, 34, 0, 0, Math.PI * 2); ctx.fill();
+          for (let i = 0; i < 12; i++) {
+            const ang = -1.35 + (i / 11) * 2.7 + (this.poked > 0 ? Math.sin(i + this.poked) * 0.15 : 0);
+            ctx.save(); ctx.translate(140, 145); ctx.rotate(ang);
+            ctx.fillStyle = "#d4cfc2"; ctx.fillRect(-3.5, -105, 7, 105);
+            ctx.fillStyle = "#1a1816"; ctx.fillRect(-3, -105, 6, 9);
+            ctx.restore();
+          }
+        } else if (this.idx === 2) {
+          // 无面听觉体
+          DarkroomFX.drawUncannyFace(ctx, 140, 105, 1.65, { noEyes: true, jaw: 0.55 });
+          ctx.strokeStyle = "#333"; ctx.lineWidth = 2;
+          [[115, 72], [162, 76], [136, 92], [108, 108]].forEach(([ex, ey]) => {
+            ctx.beginPath(); ctx.ellipse(ex, ey, 7, 12, 0.2, 0, Math.PI * 2); ctx.stroke();
+          });
+        } else if (this.idx === 3) {
+          // 腹腔笑口
+          ctx.fillStyle = "#b8b0a2"; ctx.fillRect(35, 15, 210, 180);
+          ctx.fillStyle = "#080101"; ctx.beginPath(); ctx.ellipse(140, 105, 86, 36, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#e6e2d5";
+          for (let tx = 68; tx < 212; tx += 11) {
+            ctx.fillRect(tx, 76, 8, 18);
+            ctx.fillRect(tx, 114, 8, 18);
+          }
+        } else if (this.idx === 4) {
+          // 寄生双头影
+          DarkroomFX.drawUncannyFace(ctx, 122, 105, 1.45, { jaw: 0.4, smile: 0.5 });
+          DarkroomFX.drawUncannyFace(ctx, 175, 112, 1.15, { jaw: 0.85, wideEyes: 0.8 });
+        } else {
+          // 镜中倒生脸
+          ctx.translate(140, 105); ctx.rotate(Math.PI);
+          DarkroomFX.drawUncannyFace(ctx, 0, 0, 1.65, { jaw: 0.65, smile: 0.8 });
+        }
+        ctx.restore();
+
+        // 闪光灯全亮 or 手电筒微弱光圈
+        const radius = this.flashAlpha > 0.1 ? 380 : 68;
+        DarkroomFX.applyFilm(ctx, w, h, {
+          noise: 30,
+          flashX: this.flashAlpha > 0.1 ? w / 2 : this.mx,
+          flashY: this.flashAlpha > 0.1 ? h / 2 : this.my,
+          flashR: radius
+        });
+      }
+    };
+
+    /* ==========================================================================
+       模块 04：墙里面有人在敲墙
+       ========================================================================== */
+    const WallMod = {
+      knocks: 0,
+      cracks: [],
+      init() {
+        const c = document.getElementById("wall-canvas");
+        c.addEventListener("click", e => {
+          SoundEngine.autoWake();
+          SoundEngine.playKnock(false);
+          const r = c.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * c.width;
+          const y = ((e.clientY - r.top) / r.height) * c.height;
+          this.knocks++;
+          this.cracks.push({ x, y, r: 8 + this.knocks * 4 });
+          App.addCorrupt(5, "在敲发霉的水泥墙");
+          document.getElementById("wall-status").textContent =
+            this.knocks < 4
+              ? `你敲了墙（已敲击 ${this.knocks} 次）……1秒后，墙里面传来同样的回敲声。`
+              : `墙皮崩裂了！里面黑洞里有东西正在往外挤！（已敲击 ${this.knocks} 次）`;
+          this.draw();
+
+          // 墙内延迟回敲
+          setTimeout(() => {
+            SoundEngine.playKnock(true);
+            if (this.knocks >= 3) setTimeout(() => SoundEngine.playKnock(true), 220);
+          }, 850);
+        });
+      },
+
+      reset() {
+        this.knocks = 0;
+        this.cracks = [];
+        document.getElementById("wall-status").textContent = "用鼠标点击水泥墙任意位置敲墙（已敲击 0 次）";
+        this.draw();
+      },
+
+      draw() {
+        const c = document.getElementById("wall-canvas");
+        const ctx = c.getContext("2d");
+        const w = c.width, h = c.height;
+        // 发霉旧水泥墙底色
+        ctx.fillStyle = "#62665d"; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = "#3e453b";
+        ctx.fillRect(0, 0, w, 28);
+        ctx.fillRect(20, 140, 120, 60);
+
+        // 裂缝与黑洞
+        this.cracks.forEach((cr, i) => {
+          ctx.fillStyle = "#030303";
+          ctx.beginPath(); ctx.arc(cr.x, cr.y, Math.min(48, cr.r), 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#181818"; ctx.lineWidth = 1.5;
+          for (let a = 0; a < 5; a++) {
+            ctx.beginPath(); ctx.moveTo(cr.x, cr.y);
+            ctx.lineTo(cr.x + Math.cos(a * 1.3 + i) * (cr.r + 18), cr.y + Math.sin(a * 1.3 + i) * (cr.r + 18));
+            ctx.stroke();
+          }
+          // 敲击 4 次以上，洞里露出眼睛和苍白手指
+          if (this.knocks >= 4 && i === this.cracks.length - 1) {
+            ctx.fillStyle = "#dedbd0";
+            ctx.fillRect(cr.x - 10, cr.y - 4, 6, 3);
+            ctx.fillRect(cr.x + 6, cr.y - 4, 6, 3);
+            ctx.fillStyle = "#000";
+            ctx.fillRect(cr.x - 8, cr.y - 4, 2, 3);
+            ctx.fillRect(cr.x + 8, cr.y - 4, 2, 3);
+            // 苍白手指扒着洞口
+            ctx.fillStyle = "#cfc9bc";
+            for (let f = -14; f <= 14; f += 7) ctx.fillRect(cr.x + f, cr.y + 12, 4, 14);
+          }
+        });
+
+        if (this.knocks >= 5) {
+          ctx.fillStyle = "#8a0707";
+          ctx.font = "bold 16px SimSun";
+          ctx.fillText("放我出去  你的房间比墙里暖和", 24, 96);
+        }
+
+        DarkroomFX.applyFilm(ctx, w, h, { noise: 26, greenTint: true });
+      }
+    };
+
+    /* ==========================================================================
+       模块 05：幸福一家人老照片（暗房显影台）
+       ========================================================================== */
+    const PhotoMod = {
+      idx: 0,
+      photos: [
+        { title: "1998年春节吃饺子", normal: "1998年春节，全家四口在客厅吃饺子，大家笑得很开心。", horror: "1998年春节，身后黑影一直站着。我们不敢回头，只能对着镜头拼命笑。" },
+        { title: "2000年公园郊游合影", normal: "2000年春天去公园划船，弟弟站在最前面比耶。", horror: "回家冲洗才发现，弟弟肩膀上多搭了一只泡发肿胀的苍白断手。" },
+        { title: "1997年奶奶七十大寿", normal: "奶奶吹蜡烛的时候，全家人围在旁边鼓掌。", horror: "拉亮暗部才看清，桌上所有人的眼白都消失了，齐刷刷盯着镜头外面。" },
+        { title: "2001年新房乔迁留念", normal: "刚搬进302室那天拍的，墙上还刷着崭新的白漆。", horror: "白漆后面隐约透出一排密密麻麻的指甲抓痕，写着“快搬走”。" },
+        { title: "1999年最后一张全家福", normal: "那天照相馆灯光有点暗，但大家都笑得很整齐。", horror: "所有人的嘴角都被天花板垂下来的细黑线硬生生吊了起来。" }
+      ],
+
+      init() {
+        const tabs = document.getElementById("photo-tabs");
+        this.photos.forEach((p, i) => {
+          const b = document.createElement("button");
+          b.textContent = p.title;
+          b.onclick = () => { this.idx = i; this.update(); };
+          tabs.appendChild(b);
+        });
+      },
+
+      update() {
+        const exp = Number(document.getElementById("sl-exp").value);
+        const dev = Number(document.getElementById("sl-dev").value);
+        const inv = document.getElementById("chk-inv").checked;
+        document.getElementById("val-exp").textContent = exp;
+        document.getElementById("val-dev").textContent = dev;
+
+        const reveal = (exp + dev) / 200;
+        const p = this.photos[this.idx];
+        const cap = document.getElementById("photo-caption");
+        if (reveal > 0.55) {
+          cap.style.color = "var(--red-bright)";
+          cap.textContent = p.horror;
+          App.addCorrupt(1, "在暗房显影出了老照片真相");
+        } else {
+          cap.style.color = "var(--fg)";
+          cap.textContent = p.normal;
+        }
+
+        const c = document.getElementById("photo-canvas");
+        const ctx = c.getContext("2d");
+        const w = c.width, h = c.height;
+        ctx.fillStyle = `rgb(${18 + exp * 0.4}, ${18 + exp * 0.4}, ${16 + exp * 0.35})`;
+        ctx.fillRect(0, 0, w, h);
+
+        // 正常家庭成员剪影
+        [60, 120, 180].forEach((x, k) => {
+          ctx.fillStyle = "#222"; ctx.fillRect(x - 18, 108, 36, 72);
+          DarkroomFX.drawUncannyFace(ctx, x, 86, 0.52, {
+            smile: reveal > 0.4 ? 0.9 : 0.2,
+            noEyes: reveal > 0.6 && this.idx === 2
+          });
+          if (reveal > 0.5 && this.idx === 4) {
+            // 吊起嘴角的黑线
+            ctx.strokeStyle = "#000"; ctx.beginPath();
+            ctx.moveTo(x - 10, 96); ctx.lineTo(x - 10, 0);
+            ctx.moveTo(x + 10, 96); ctx.lineTo(x + 10, 0); ctx.stroke();
+          }
+        });
+
+        // 阴影中浮现的超高无面黑影
+        if (reveal > 0.35) {
+          ctx.globalAlpha = Math.min(1, (reveal - 0.35) * 1.8);
+          DarkroomFX.drawUncannyFace(ctx, 120, 38, 0.92, { noEyes: true, jaw: 0.9 });
+          ctx.globalAlpha = 1;
+        }
+
+        DarkroomFX.applyFilm(ctx, w, h, { noise: 24 + dev * 0.3, invert: inv });
+      }
+    };
+
+    /* ==========================================================================
+       模块 06：1999年异常录音带（可变速/倒放 + 示波器 + 隐藏红字）
+       ========================================================================== */
+    const TapeMod = {
+      idx: 0,
+      playing: false,
+      oscNode: null,
+      lfoNode: null,
+      tapes: [
+        {
+          title: "1999.11.04 110未接通求救",
+          normal: ["[00:01] （急促的电话忙音……嘟——嘟——）", "[00:05] 喂？警察吗？我门锁在自己转……", "[00:11] 它声音跟我一模一样，它在外面叫我开门……"],
+          hidden: "【倒放/慢速破译】：根本没人报警。电话那头一直是我自己。"
+        },
+        {
+          title: "深夜楼道里的数数声",
+          normal: ["[00:02] 一楼……二楼……三楼……", "[00:08] （沉重湿漉漉的拖行声停在302门口）", "[00:14] 里面灯还亮着，我听见鼠标响了。"],
+          hidden: "【倒放/慢速破译】：你以为你在听1999年的录音，其实这是实时收音。"
+        },
+        {
+          title: "失踪者房间里的墙内低语",
+          normal: ["[00:01] （沙沙的刮墙声）", "[00:06] 这里面好挤，把你的皮借我穿两天吧……", "[00:12] 就两天，穿完还你。"],
+          hidden: "【倒放/慢速破译】：别把耳朵贴近音箱，你的耳膜正在变软。"
+        },
+        {
+          title: "电视收台后的异常广播",
+          normal: ["[00:01] （走音的八音盒伴随电流刺啦声）", "[00:07] 各位市民请注意，现在请立刻检查你身后的影子。", "[00:13] 如果它没有坐着，请不要回头。"],
+          hidden: "【倒放/慢速破译】：已经晚了。它刚才已经站起来了。"
+        },
+        {
+          title: "不要倒放这盘磁带",
+          normal: ["[00:01] （平缓的呼吸声）", "[00:06] 既然写着不要倒放，你为什么还是点进来了？", "[00:11] 听话，把倒放关掉。"],
+          hidden: "【倒放/慢速破译】：太好了，你倒放了。现在你的名字已经录进磁带里了。"
+        }
+      ],
+
+      init() {
+        const tabs = document.getElementById("tape-tabs");
+        this.tapes.forEach((t, i) => {
+          const b = document.createElement("button");
+          b.textContent = t.title;
+          b.onclick = () => { this.idx = i; this.renderTranscript(); };
+          tabs.appendChild(b);
+        });
+        this.renderTranscript();
+
+        setInterval(() => {
+          if (App.current === "tapes") this.drawOsc();
+        }, 60);
+      },
+
+      renderTranscript() {
+        const t = this.tapes[this.idx];
+        const spd = Number(document.getElementById("tape-speed").value);
+        const rev = document.getElementById("tape-reverse").checked;
+        let html = t.normal.map(l => `<div>${l}</div>`).join("");
+        if (rev || spd <= 0.6) {
+          html += `<div style="color:var(--red-bright); margin-top:10px; font-weight:bold;">${t.hidden}</div>`;
+          App.addCorrupt(3, "破译了1999年异常录音带");
+        }
+        document.getElementById("tape-transcript").innerHTML = html;
+      },
+
+      updateSpeed() {
+        const spd = Number(document.getElementById("tape-speed").value);
+        document.getElementById("tape-speed-val").textContent = spd.toFixed(1) + "x";
+        if (this.oscNode && SoundEngine.ctx) {
+          const rev = document.getElementById("tape-reverse").checked;
+          const base = (rev ? 130 : 210) * spd;
+          this.oscNode.frequency.setTargetAtTime(base, SoundEngine.ctx.currentTime, 0.05);
+        }
+        this.renderTranscript();
+      },
+
+      togglePlay() {
+        this.playing = !this.playing;
+        document.getElementById("btn-tape-play").textContent = this.playing ? "[ 停止播放 ]" : "[ 播放磁带 ]";
+        if (this.playing) {
+          SoundEngine.autoWake();
+          this.startAudio();
+        } else {
+          this.stopAudio();
+        }
+      },
+
+      startAudio() {
+        if (!SoundEngine.ctx || this.oscNode) return;
+        const ctx = SoundEngine.ctx;
+        const o = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoG = ctx.createGain();
+        const g = ctx.createGain();
+        o.type = "sawtooth";
+        o.frequency.value = 180;
+        lfo.frequency.value = 3.5;
+        lfoG.gain.value = 35;
+        g.gain.value = 0.08;
+        lfo.connect(lfoG); lfoG.connect(o.frequency);
+        o.connect(g); g.connect(SoundEngine.master);
+        o.start(); lfo.start();
+        this.oscNode = o; this.lfoNode = lfo;
+        this.updateSpeed();
+      },
+
+      stopAudio() {
+        this.playing = false;
+        const btn = document.getElementById("btn-tape-play");
+        if (btn) btn.textContent = "[ 播放磁带 ]";
+        try { if (this.oscNode) this.oscNode.stop(); if (this.lfoNode) this.lfoNode.stop(); } catch (e) {}
+        this.oscNode = null; this.lfoNode = null;
+      },
+
+      drawOsc() {
+        const c = document.getElementById("tape-osc-canvas");
+        const ctx = c.getContext("2d");
+        const w = c.width, h = c.height;
+        ctx.fillStyle = "#020802"; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = this.playing ? "#62b856" : "#284025";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        const spd = Number(document.getElementById("tape-speed").value);
+        const rev = document.getElementById("tape-reverse").checked;
+        const t = performance.now() * 0.008 * (rev ? -spd : spd);
+        for (let x = 0; x < w; x += 4) {
+          const amp = this.playing ? (22 + Math.sin(x * 0.05 + t) * 28) : 2;
+          const y = h / 2 + Math.sin(x * 0.08 + t * 2) * amp + (this.playing ? (Math.random() - 0.5) * 8 : 0);
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      }
+    };
+
+    /* ==========================================================================
+       模块 07：畸变自检表（6项含真实视网膜生理残像与脉搏停跳）
+       ========================================================================== */
+    const SelfTestMod = {
+      step: 0,
+      render() {
+        const st = document.getElementById("selftest-stage");
+        if (this.step === 0) {
+          st.innerHTML = `
+            <h3 style="margin-bottom:8px;">第 1/6 题：视网膜真实残像测试（请勿眨眼）</h3>
+            <p style="font-size:13px; color:#aaa; margin-bottom:10px;">死死盯住下面这张反色人脸鼻尖的红点 12 秒，倒计时结束后画面会变纯白，请继续盯着屏幕中央看。</p>
+            <canvas id="afterimage-c" width="240" height="180" style="width:300px; height:225px; display:block; margin:10px auto; border:1px solid #666; image-rendering:pixelated;"></canvas>
+            <div style="text-align:center;">
+              <button class="danger" id="btn-ai-start" onclick="SelfTestMod.runAfterimage()">[ 开始 12 秒凝视 ]</button>
+              <button onclick="SelfTestMod.next()" style="margin-left:8px;">[ 跳过本题 ]</button>
+            </div>
+          `;
+          const c = document.getElementById("afterimage-c");
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#000"; ctx.fillRect(0, 0, 240, 180);
+          DarkroomFX.drawUncannyFace(ctx, 120, 92, 1.5, { jaw: 0.6, smile: 0.7 });
+          DarkroomFX.applyFilm(ctx, 240, 180, { noise: 8, invert: true });
+          ctx.fillStyle = "#ff0000"; ctx.fillRect(117, 89, 6, 6);
+        } else if (this.step === 1) {
+          st.innerHTML = `
+            <h3 style="margin-bottom:8px;">第 2/6 题：恐怖谷辨别</h3>
+            <p style="font-size:13px; color:#aaa; margin-bottom:10px;">下面四张照片里，哪一张是活人？请点击你认为正常的那一张。</p>
+            <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; max-width:440px; margin:0 auto;">
+              ${[0,1,2,3].map(i => `<canvas id="uv-${i}" width="160" height="120" style="width:100%; border:1px solid #666; cursor:pointer; image-rendering:pixelated;" onclick="SelfTestMod.pickUV(${i})"></canvas>`).join("")}
+            </div>
+            <div id="uv-msg" style="text-align:center; color:var(--red-bright); margin-top:10px;"></div>
+          `;
+          this.drawUV(-1);
+        } else if (this.step === 2) {
+          st.innerHTML = `
+            <h3 style="margin-bottom:8px;">第 3/6 题：指尖脉搏核查</h3>
+            <p style="font-size:13px; color:#aaa; margin-bottom:14px;">请按住下方惨白指纹区 5 秒，检测你的心率是否还在正常范围。</p>
+            <div style="text-align:center;">
+              <button id="pulse-btn" class="danger" style="padding:36px 48px; font-size:16px;">[ 按住这里测脉搏（5秒） ]</button>
+              <div id="pulse-res" style="margin-top:14px; font-family:var(--font-mono); font-size:14px;"></div>
+            </div>
+          `;
+          const btn = document.getElementById("pulse-btn");
+          let holdT = null, sec = 0;
+          const startHold = () => {
+            SoundEngine.autoWake();
+            sec = 0;
+            holdT = setInterval(() => {
+              sec++;
+              SoundEngine.playHeartbeat();
+              document.getElementById("pulse-res").textContent = `正在采集脉搏…… ${sec} / 5 秒`;
+              if (sec >= 5) {
+                clearInterval(holdT);
+                document.getElementById("pulse-res").innerHTML = `<span style="color:var(--red-bright);">检测结果：0 BPM。未检测到脉搏。你已经停跳很久了。</span><br/><button style="margin-top:10px;" onclick="SelfTestMod.next()">[ 继续下一题 ]</button>`;
+              }
+            }, 950);
+          };
+          const stopHold = () => clearInterval(holdT);
+          btn.addEventListener("mousedown", startHold);
+          btn.addEventListener("mouseup", stopHold);
+          btn.addEventListener("mouseleave", stopHold);
+        } else if (this.step === 3 || this.step === 4) {
+          const q = this.step === 3
+            ? { t: "第 4/6 题：你身后现在是墙，还是门？", a: "是实心水泥墙", b: "是关着的房门" }
+            : { t: "第 5/6 题：你进这个网站之前，原本在干什么？", a: "只是随便上网", b: "准备去睡觉了" };
+          st.innerHTML = `
+            <h3 style="margin-bottom:14px;">${q.t}</h3>
+            <div style="display:flex; flex-direction:column; gap:10px; max-width:340px;">
+              <button onclick="SelfTestMod.gaslight(this)">${q.a}</button>
+              <button onclick="SelfTestMod.gaslight(this)">${q.b}</button>
+            </div>
+          `;
+        } else {
+          st.innerHTML = `
+            <div style="border:3px double var(--red-bright); padding:18px; background:#0c0404;">
+              <div style="text-align:center; font-size:22px; color:var(--red-bright); letter-spacing:0.2em; margin-bottom:12px;">人体畸变确诊通知书</div>
+              <div style="font-family:var(--font-mono); font-size:13px; line-height:2;">
+                <div>受检终端分辨率：${window.innerWidth} x ${window.innerHeight}</div>
+                <div>确诊时间：${new Date().toLocaleString("zh-CN")}</div>
+                <div>当前异变度：${Math.floor(App.corruption)}% // 畸变等级：<strong style="color:var(--red-bright);">晚期（不可逆）</strong></div>
+                <div style="margin-top:10px; color:#ccc;">医师大白话结论：你已经不需要再装作正常人了。建议立刻前往【09 · 浴室雾镜】确认自己现在的长相。</div>
+              </div>
+              <div style="margin-top:16px; display:flex; gap:10px;">
+                <button class="danger" onclick="App.go('mirror')">[ 去照浴室雾镜 ]</button>
+                <button onclick="SelfTestMod.step=0; SelfTestMod.render()">[ 重新自检 ]</button>
+              </div>
+            </div>
+          `;
+        }
+      },
+
+      runAfterimage() {
+        let s = 12;
+        const btn = document.getElementById("btn-ai-start");
+        btn.disabled = true;
+        const iv = setInterval(() => {
+          s--;
+          btn.textContent = `死死盯住红点不要眨眼：${s} 秒`;
+          if (s <= 0) {
+            clearInterval(iv);
+            const c = document.getElementById("afterimage-c");
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, 240, 180);
+            btn.textContent = "现在盯着纯白画面！看到人脸了吗？[ 下一题 ]";
+            btn.disabled = false;
+            btn.onclick = () => this.next();
+            App.addCorrupt(8, "做了视网膜人脸残像测试");
+          }
+        }, 1000);
+      },
+
+      drawUV(picked) {
+        for (let i = 0; i < 4; i++) {
+          const c = document.getElementById("uv-" + i);
+          const ctx = c.getContext("2d");
+          ctx.fillStyle = "#040404"; ctx.fillRect(0, 0, 160, 120);
+          let lx = 0, ly = 0;
+          if (picked >= 0 && picked !== i) {
+            lx = (picked % 2 - i % 2) * 1.4;
+            ly = (Math.floor(picked / 2) - Math.floor(i / 2)) * 1.4;
+          }
+          DarkroomFX.drawUncannyFace(ctx, 80, 62, 1.0, { lookX: lx, lookY: ly, jaw: 0.3 + i * 0.15, smile: 0.3 });
+          DarkroomFX.applyFilm(ctx, 160, 120, { noise: 24 });
+        }
+      },
+
+      pickUV(i) {
+        this.drawUV(i);
+        document.getElementById("uv-msg").innerHTML = `另外三张照片的眼睛全都转向了你选的那张。它们都不是活人。<br/><button style="margin-top:8px;" onclick="SelfTestMod.next()">[ 下一题 ]</button>`;
+        App.addCorrupt(5);
+      },
+
+      gaslight(btn) {
+        btn.textContent = "我早就忘记我本来长什么样了";
+        btn.style.color = "var(--red-bright)";
+        btn.style.borderColor = "var(--red-bright)";
+        setTimeout(() => this.next(), 1000);
+      },
+
+      next() { this.step++; this.render(); }
+    };
+
+    /* ==========================================================================
+       模块 08：1999-2026 幸存者留言墙（发帖后2秒被无形之手篡改）
+       ========================================================================== */
+    const GuestbookMod = {
+      entries: [
+        { user: "王建国(IP:218.4.*.*)", time: "2002-11-01 23:14", msg: "刚搬进老小区302室，房租便宜得离谱，就是墙皮有点发霉。" },
+        { user: "王建国(IP:218.4.*.*)", time: "2002-11-02 03:22", msg: "不对劲，刚才照浴室镜子，我抬右手，镜子里的人晚了一秒才抬。" },
+        { user: "王建国(IP:218.4.*.*)", time: "2002-11-03 03:40", msg: "别来找我它坐在我位置上打字我的手指头掰不开救命" },
+        { user: "夜班网管", time: "2002-10-18 02:11", msg: "这破网站怎么关不掉，拔了网线屏幕里那张脸还在动。" },
+        { user: "小雪_1999", time: "2002-09-09 01:05", msg: "有没有人跟我一样，最近晚上数自己的肋骨，总是多出来两根？" },
+        { user: "站长", time: "2002-11-04 03:00", msg: "这是我最后一次更新。如果你在2026年还能打开这个网页，千万别点首页那个红字暗门。" }
+      ],
+
+      init() { this.render(); },
+
+      render() {
+        const list = document.getElementById("gb-list");
+        list.innerHTML = this.entries.map((e, idx) => `
+          <div class="gb-item" id="gb-row-${idx}">
+            <div style="font-family:var(--font-mono); font-size:11px; color:var(--mold);">${e.user} · ${e.time}</div>
+            <div class="gb-txt" style="margin-top:3px; ${e.red ? 'color:var(--red-bright); font-weight:bold;' : ''}">${e.msg}</div>
+          </div>
+        `).join("");
+      },
+
+      post() {
+        const inp = document.getElementById("gb-input");
+        const val = inp.value.trim();
+        if (!val) return;
+        inp.value = "";
+        this.entries.unshift({ user: "你（当前访客）", time: "刚刚", msg: val });
+        this.render();
+        App.addCorrupt(8, "在幸存者留言墙发了帖");
+
+        // 2秒后无形之手篡改你刚写的话，并在最上方冒出本机诡异留言
+        setTimeout(() => {
+          this.entries[0].msg = "我承认我早就不是人了，请把我留在墙里面。";
+          this.entries[0].red = true;
+          this.entries.unshift({
+            user: "0秒前 · 来自你的本机",
+            time: new Date().toLocaleTimeString("zh-CN", { hour12: false }),
+            msg: "别听他胡说，我根本没想离开这里。",
+            red: true
+          });
+          this.render();
+          SoundEngine.playKnock(true);
+        }, 2000);
+      }
+    };
+
+    /* ==========================================================================
+       模块 09：隐藏终局《浴室雾镜》（擦开水汽 + 慢半拍反方向拧头）
+       ========================================================================== */
+    const MirrorMod = {
+      fog: null,
+      wiping: false,
+      cleared: 0,
+      lagX: 140,
+      lunged: false,
+      timer: null,
+
+      init() {
+        const c = document.getElementById("mirror-canvas");
+        this.reset();
+        const wipe = e => {
+          if (!this.wiping) return;
+          const r = c.getBoundingClientRect();
+          const x = Math.floor(((e.clientX - r.left) / r.width) * c.width);
+          const y = Math.floor(((e.clientY - r.top) / r.height) * c.height);
+          for (let dy = -16; dy <= 16; dy++) {
+            for (let dx = -16; dx <= 16; dx++) {
+              if (dx * dx + dy * dy <= 256) {
+                const nx = x + dx, ny = y + dy;
+                if (nx >= 0 && nx < 280 && ny >= 0 && ny < 210 && this.fog[ny * 280 + nx] === 1) {
+                  this.fog[ny * 280 + nx] = 0;
+                  this.cleared++;
+                }
+              }
+            }
+          }
+          const pct = Math.min(100, Math.floor((this.cleared / (280 * 210)) * 260));
+          document.getElementById("mirror-hint").textContent = `按住鼠标左键擦拭雾气（已擦开 ${pct}%）`;
+          if (pct >= 42 && !this.lunged) {
+            this.lunged = true;
+            SoundEngine.autoWake();
+            SoundEngine.playCameraFlash();
+            document.getElementById("mirror-ending").style.display = "block";
+            App.addCorrupt(100);
+          }
+        };
+        c.addEventListener("mousedown", e => { this.wiping = true; wipe(e); });
+        c.addEventListener("mousemove", wipe);
+        window.addEventListener("mouseup", () => { this.wiping = false; });
+      },
+
+      reset() {
+        this.fog = new Uint8Array(280 * 210).fill(1);
+        this.cleared = 0;
+        this.lunged = false;
+        document.getElementById("mirror-ending").style.display = "none";
+        document.getElementById("mirror-hint").textContent = "按住鼠标左键在镜面上来回擦拭雾气（已擦开 0%）";
+      },
+
+      start() {
+        if (this.timer) return;
+        this.timer = setInterval(() => {
+          if (App.current === "mirror") this.draw();
+        }, 75);
+      },
+
+      draw() {
+        const c = document.getElementById("mirror-canvas");
+        const ctx = c.getContext("2d");
+        const w = c.width, h = c.height;
+        ctx.fillStyle = "#080908"; ctx.fillRect(0, 0, w, h);
+
+        // 反方向 + 慢半拍追踪的人影
+        const targetX = w - (App.mouse.x / window.innerWidth) * w;
+        this.lagX += (targetX - this.lagX) * 0.04;
+
+        DarkroomFX.drawUncannyFace(ctx, this.lunged ? w / 2 : this.lagX, h / 2, this.lunged ? 2.4 : 1.35, {
+          jaw: this.lunged ? 1.0 : 0.4,
+          smile: this.lunged ? 1.0 : 0.5,
+          wideEyes: 0.9
+        });
+        DarkroomFX.applyFilm(ctx, w, h, { noise: 24, greenTint: true });
+
+        // 覆盖未擦开的雾气水汽层
+        const img = ctx.getImageData(0, 0, w, h);
+        const d = img.data;
+        for (let i = 0; i < this.fog.length; i++) {
+          if (this.fog[i] === 1) {
+            const p = i * 4;
+            d[p] = d[p] * 0.25 + 125;
+            d[p + 1] = d[p + 1] * 0.25 + 132;
+            d[p + 2] = d[p + 2] * 0.25 + 122;
+          }
+        }
+        ctx.putImageData(img, 0, 0);
+
+        // 镜面裂纹
+        ctx.strokeStyle = "rgba(255,255,255,0.4)";
+        ctx.beginPath(); ctx.moveTo(40, 0); ctx.lineTo(130, 110); ctx.lineTo(240, 210); ctx.stroke();
+      },
+
+      accept() {
+        document.getElementById("mirror-ending").innerHTML = `
+          <div style="color:var(--red-bright); font-size:18px; font-weight:bold; margin-bottom:8px;">欢迎回家，第 000405 号畸变者。</div>
+          <p style="font-size:13px; margin-bottom:12px;">你的档案已永久写入 2002 年地下镜像。现在你可以继续浏览，或者随时重置一切。</p>
+          <button onclick="App.resetAll()">[ 强制重置并回到首页 ]</button>
+        `;
+      }
+    };
+
+    /* ==========================================================================
+       启动初始化
+       ========================================================================== */
+    window.addEventListener("mousemove", e => {
+      App.mouse.x = e.clientX;
+      App.mouse.y = e.clientY;
+      App.mouse.lastMove = Date.now();
+    });
+
+    window.addEventListener("click", () => {
+      // 首次交互不强制吵闹，但准备好 AudioContext
+      if (SoundEngine.enabled) SoundEngine.init();
+    });
+
+    window.onload = function () {
+      HomeMod.init();
+      MarketMod.init();
+      PeepholeMod.init();
+      SpecimenMod.init();
+      WallMod.init();
+      PhotoMod.init();
+      TapeMod.init();
+      GuestbookMod.init();
+      MirrorMod.init();
+    };
+  </script>
+</body>
+</html>
